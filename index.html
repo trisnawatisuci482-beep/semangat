@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Semangat Ya 🤍</title>
+
+<style>
+body{
+  margin:0;
+  padding:0;
+  text-align:center;
+  font-family:sans-serif;
+  overflow-x:hidden;   /* sembunyikan scroll horizontal */
+  overflow-y:auto;     /* scroll vertical aktif */
+  background:linear-gradient(45deg,#ff9a9e,#fad0c4,#fbc2eb,#a1c4fd);
+  background-size:400% 400%;
+  animation:bg 8s ease infinite;
+}
+
+@keyframes bg{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+.card{
+  background:white;
+  width:85%;
+  max-width:350px;
+  margin:90px auto;
+  padding:25px;
+  border-radius:25px;
+  box-shadow:0 15px 35px rgba(0,0,0,0.2);
+  animation:fade 1.5s ease;
+}
+
+@keyframes fade{
+  from{opacity:0;transform:translateY(30px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+video{
+  width:250px;
+  border-radius:20px;
+  margin-top:15px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.3);
+}
+
+button{
+  margin-top:20px;
+  padding:10px 20px;
+  border:none;
+  background:#ff4d88;
+  color:white;
+  border-radius:20px;
+  cursor:pointer;
+  font-size:16px;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.1);
+}
+
+#typedText{
+  min-height:100px;
+  margin-top:15px;
+  font-size:15px;
+  white-space:pre-line;
+}
+
+.fall{
+  position:fixed;
+  top:-10px;
+  animation:fall linear infinite;
+}
+
+@keyframes fall{
+  to{transform:translateY(100vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>Hai kamu 🤍</h2>
+
+  <video controls autoplay muted loop>
+    <source src="video.mp4" type="video/mp4">
+  </video>
+
+  <p>Aku tahu kamu capek hari ini...</p>
+
+  <button id="btn" onclick="startLove()">Klik yaa 🤍</button>
+
+  <div id="typedText"></div>
+
+</div>
+
+<script>
+let emojiSpeed = 300;
+
+function startLove(){
+  document.getElementById("btn").innerHTML="Aku bangga sama kamu 🤍";
+  typeText();
+  emojiSpeed = 100; // emoji lebih banyak setelah diklik
+}
+
+function typeText(){
+  const text = `Makasih ya a udah sering ngajarin aku ngasih tau hal hal baik yang aku ngga tau, aku seneng a bisa kenal kamu .
+Kalau hari ini berat, istirahat yaa.
+Kamu hebat banget.
+Semangat terus 🤍💪
+
+Aku selalu doain yang terbaik buat kamu 💖`;
+  let i = 0;
+  const speed = 40;
+
+  function typing(){
+    if(i < text.length){
+      document.getElementById("typedText").innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typing, speed);
+    }
+  }
+  typing();
+}
+
+function createEmoji(){
+  const el=document.createElement("div");
+  el.className="fall";
+  const emojis=["💖","🤍","✨","💪","🌸","💫","💕","🥰","🌷"];
+  el.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+  el.style.left=Math.random()*100+"vw";
+  el.style.fontSize=(Math.random()*25+15)+"px";
+  el.style.animationDuration=(Math.random()*3+2)+"s";
+  document.body.appendChild(el);
+  setTimeout(()=>{el.remove();},5000);
+}
+
+setInterval(() => {
+  createEmoji();
+}, emojiSpeed);
+
+</script>
+
+</body>
+</html>
